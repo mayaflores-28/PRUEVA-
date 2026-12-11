@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conecta Empleo - Solución UX/UI (HCI)</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header>
+    <div class="brand">Conecta Empleo</div>
+    <nav class="nav-tabs" aria-label="Navegación de segmentos">
+      <button class="nav-btn active" onclick="showScreen('seg1', this)">1. Estudiantes / Egresados</button>
+      <button class="nav-btn" onclick="showScreen('seg2', this)">2. Cambio de Sector</button>
+      <button class="nav-btn" onclick="showScreen('seg3', this)">3. Móvil y Accesibilidad</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- PANTALLA 1: ESTUDIANTES Y RECIÉN EGRESADOS -->
+    <section id="seg1" class="screen active">
+      <h2>Portal de Primer Empleo y Capacitación</h2>
+      <p class="subtitle">Enfocado en compatibilidad clara, rutas de aprendizaje y postulación sin formularios repetitivos.</p>
+
+      <div class="grid-2">
+        <aside class="card">
+          <span class="badge-hci">IA + Control de Usuario (P3)</span>
+          <h3>Asistente IA de Ruta</h3>
+          <p class="small-text">Desmarca los criterios que no deseas usar en tus recomendaciones:</p>
+          <label class="check-label"><input type="checkbox" checked onchange="updateMatch()"> Sin experiencia previa</label>
+          <label class="check-label"><input type="checkbox" checked onchange="updateMatch()"> Horario flexible / Part-time</label>
+          <label class="check-label"><input type="checkbox" onchange="updateMatch()"> Incluir cursos de nivelación</label>
+          <hr class="divider">
+          <p class="hint-text"><strong>Brecha detectada:</strong> Curso corto de <em>Excel Intermedio</em> aumenta tu afinidad en +15%.</p>
+        </aside>
+
+        <div>
+          <article class="card">
+            <span class="badge-hci">Revelación + Prevención de Errores</span>
+            <div class="card-header">
+              <h3>Practicante de Análisis de Datos</h3>
+              <strong id="match-score" class="match-tag">✓ 92% Compatible</strong>
+            </div>
+            <p>Empresa TechSur · Remoto · S/ 1,500</p>
+            <details class="details-box">
+              <summary>Ver requisitos indispensables (Clic para desplegar)</summary>
+              <ul>
+                <li>Estudiante de 7mo ciclo en adelante (Cumples ✓)</li>
+                <li>Conocimientos básicos de SQL (Cumples ✓)</li>
+              </ul>
+            </details>
+            <button class="btn-cta" onclick="confirmPostulation()">Postular en 1 clic con mi CV</button>
+            <div id="msg-postulacion" class="alert-success" role="status">
+              ✓ Postulación #CE-2026 registrada con éxito. Recibirás alertas de cada etapa.
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANTALLA 2: PROFESIONALES EN CAMBIO DE SECTOR -->
+    <section id="seg2" class="screen">
+      <h2>Explorador de Transición Profesional</h2>
+      <p class="subtitle">Compara oportunidades multi-criterio, traduce términos técnicos y controla el seguimiento.</p>
+
+      <div class="card">
+        <span class="badge-hci">Mapeador Semántico IA + Sliders de Control (P3)</span>
+        <h3>Ajusta el peso de tus habilidades transferibles</h3>
+        <div class="sliders-row">
+          <label>Gestión de equipos: <input type="range" min="1" max="10" value="8" oninput="this.nextElementSibling.value = this.value"> <output>8</output>/10</label>
+          <label>Herramientas digitales: <input type="range" min="1" max="10" value="6" oninput="this.nextElementSibling.value = this.value"> <output>6</output>/10</label>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="badge-hci">Comparador + Relación con el Mundo Real</span>
+        <h3>Comparativa de Ofertas Guardadas</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Criterio</th>
+              <th>Opción A: Product Owner (Fintech)</th>
+              <th>Opción B: Líder de Proyectos (Logística)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Remuneración</strong></td>
+              <td>S/ 6,500 + Bono anual</td>
+              <td>S/ 5,800 + Seguro EPS 100%</td>
+            </tr>
+            <tr>
+              <td><strong>Modalidad</strong></td>
+              <td>Híbrido (2 días oficina)</td>
+              <td>100% Remoto</td>
+            </tr>
+            <tr>
+              <td><strong>Término clave</strong></td>
+              <td><abbr title="Metodología de trabajo por entregas cortas de 2 semanas">Sprints Ágiles (?)</abbr></td>
+              <td><abbr title="Optimización de cadena de suministro y tiempos de entrega">Lean Supply (?)</abbr></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <span class="badge-hci">Visibilidad del Estado del Sistema</span>
+        <h3>Estado de tu postulación: Product Owner</h3>
+        <div class="stepper">
+          <div class="step done">1. CV Enviado ✓</div>
+          <div class="step done">2. CV Revisado ✓</div>
+          <div class="step done">3. Entrevista (Hoy)</div>
+          <div class="step">4. Decisión Final</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANTALLA 3: MOVILIDAD, ACCESIBILIDAD Y PRIVACIDAD -->
+    <section id="seg3" class="screen">
+      <div class="mobile-frame">
+        <span class="badge-hci">Diseño Inclusivo + Flexibilidad</span>
+        <div class="mobile-header">
+          <h3>Vista Móvil Accesible</h3>
+          <div class="a11y-controls">
+            <button class="btn-outline" onclick="toggleLargeText()" aria-label="Aumentar tamaño de letra">A+</button>
+            <button class="btn-outline" onclick="toggleHighContrast()" aria-label="Activar alto contraste">Contraste</button>
+          </div>
+        </div>
+
+        <div class="voice-box">
+          <span class="badge-hci">Interfaz por Voz + Confirmación (P3)</span>
+          <p class="bold-title">Asistente por Voz Activo</p>
+          <button class="btn-cta" onclick="showVoiceConfirm()">🎤 Dictar búsqueda o postular</button>
+          <div id="voice-confirm" class="voice-confirm-panel">
+            <p class="small-text"><strong>Sistema entendió:</strong> "Postular a Asistente Administrativo en Lima".</p>
+            <div class="confirm-actions">
+              <button class="btn-cta" onclick="sendVoicePostulation()">✓ Confirmar envío</button>
+              <button class="btn-outline" onclick="hideVoiceConfirm()">Cancelar</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="badge-hci">No depender solo del color</span>
+          <h4>Asistente Administrativo</h4>
+          <p><strong>⏰ Cierra en 2 días</strong> · San Isidro</p>
+          <p class="hint-text">Guardado sin conexión para revisar en ruta.</p>
+        </div>
+
+        <div class="card">
+          <span class="badge-hci">Control y Privacidad</span>
+          <h4>Permisos de mis documentos</h4>
+          <label class="privacy-label">
+            <input type="checkbox" checked> Solo empresas verificadas pueden ver mi CV y certificados.
+          </label>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
